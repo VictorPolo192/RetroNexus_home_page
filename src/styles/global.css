@@ -16,7 +16,7 @@
   /* Texto */
   --text: #f1edff;
   --dim: #aaa2d0;
-  --faint: #7d74a8;
+  --faint: #9a92c4; /* contraste ≥ 4.5:1 sobre todos los fondos (WCAG AA) */
 
   /* Marca */
   --violet: #8b7bff;

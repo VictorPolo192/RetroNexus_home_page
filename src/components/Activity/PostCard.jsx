@@ -61,19 +61,17 @@ export default function PostCard({ post: p }) {
           type="button"
           className="react react--like"
           aria-pressed={reactions.like}
-          aria-label={`Me gusta, ${likes}`}
           onClick={() => toggle("like")}
         >
-          <Icon name="heart" /> {likes}
+          <Icon name="heart" /> {likes}<span className="sr-only"> me gusta</span>
         </button>
         <button
           type="button"
           className="react react--gg"
           aria-pressed={reactions.gg}
-          aria-label={`GG, ${ggs}`}
           onClick={() => toggle("gg")}
         >
-          <Icon name="gg" /> {ggs}
+          <Icon name="gg" /> {ggs}<span className="sr-only"> GG</span>
         </button>
         <span className="react react--static"><Icon name="chat" /> {p.replies} respuestas</span>
       </div>

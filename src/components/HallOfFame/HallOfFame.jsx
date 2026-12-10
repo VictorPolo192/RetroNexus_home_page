@@ -136,10 +136,11 @@ export default function HallOfFame() {
                       type="button"
                       className={`btn btn--sm ${on ? "btn--mint" : ""}`}
                       aria-pressed={on}
-                      aria-label={`${on ? "Abandonar" : "Aceptar"} el reto ${q.title}`}
                       onClick={() => toggleQuest(q)}
                     >
-                      {on ? <><Icon name="check" /> En curso</> : "Aceptar"}
+                      {on && <Icon name="check" />}
+                      {on ? "En curso" : "Aceptar"}
+                      <span className="sr-only">: {q.title}</span>
                     </button>
                   </li>
                 );

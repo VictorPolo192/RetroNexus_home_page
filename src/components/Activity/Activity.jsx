@@ -47,7 +47,7 @@ export default function Activity() {
               <ol className="trending">
                 {TRENDING.map((t, i) => (
                   <li key={t.tag}>
-                    <button type="button" onClick={() => setFilter(t.community)} aria-label={`Ver publicaciones de ${getCommunity(t.community).short} (${t.tag})`}>
+                    <button type="button" onClick={() => setFilter(t.community)}>
                       <span className="trending__pos pixel">{i + 1}</span>
                       <span className="trending__text">
                         <b>{t.tag}</b>

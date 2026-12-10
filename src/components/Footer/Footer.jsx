@@ -23,8 +23,9 @@ export default function Footer() {
           <ul className="footer__social" aria-label="Redes sociales">
             {SOCIAL.map((s) => (
               <li key={s.name}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.name} (perfil de ejemplo, se abre en otra pestaña)`}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" title={s.name}>
                   <span className="pixel" aria-hidden="true">{s.short}</span>
+                  <span className="sr-only">{s.name} (perfil de ejemplo, se abre en otra pestaña)</span>
                 </a>
               </li>
             ))}

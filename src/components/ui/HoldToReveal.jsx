@@ -37,7 +37,6 @@ export default function HoldToReveal({ onReveal, label = "Mantén pulsado para v
       onClick={(e) => {
         if (e.detail === 0) onReveal(); // activado con teclado
       }}
-      aria-label="Mostrar spoiler"
     >
       <span className="hold__fill" aria-hidden="true" />
       <Icon name="eye" />

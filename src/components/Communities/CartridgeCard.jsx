@@ -36,10 +36,11 @@ export default function CartridgeCard({ community: c, index }) {
             type="button"
             className={`btn btn--sm ${isMember ? "btn--mint" : ""}`}
             aria-pressed={isMember}
-            aria-label={`${isMember ? "Salir de" : "Unirme a"} ${c.short}`}
             onClick={() => toggleJoin(c.id)}
           >
-            {isMember ? <><Icon name="check" /> Unido</> : "Unirme"}
+            {isMember && <Icon name="check" />}
+            {isMember ? "Unido" : "Unirme"}
+            <span className="sr-only"> a {c.short}</span>
           </button>
         </div>
       </div>

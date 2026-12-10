@@ -193,8 +193,9 @@ export default function SpoilerShield() {
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
-              <button type="submit" className="btn btn--primary" aria-label="Enviar mensaje">
+              <button type="submit" className="btn btn--primary">
                 <Icon name="send" /> <span className="chat__send-text">Enviar</span>
+                <span className="sr-only"> mensaje</span>
               </button>
             </form>
             {feedback && <p className={`chat__feedback is-${feedback.type}`} role="status">{feedback.text}</p>}
