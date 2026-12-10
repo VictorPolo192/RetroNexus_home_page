@@ -12,6 +12,8 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Resumen de RetroNexus para agentes" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <link rel="service-doc" href="/developers" />
 
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="website" />
@@ -57,6 +59,15 @@
               "url": "https://web-prin.vercel.app/contact",
               "availableLanguage": "es"
             }
+          },
+          {
+            "@type": "WebAPI",
+            "name": "RetroNexus API",
+            "description": "API pública de solo lectura: comunidades de videojuegos retro y comprobación de spoilers según el progreso.",
+            "url": "https://web-prin.vercel.app/api/v1",
+            "documentation": "https://web-prin.vercel.app/developers",
+            "termsOfService": "https://web-prin.vercel.app/privacy",
+            "provider": { "@id": "https://web-prin.vercel.app/#organization" }
           },
           {
             "@type": "WebApplication",

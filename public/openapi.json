@@ -1,0 +1,148 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RetroNexus API",
+    "version": "1.0.0",
+    "summary": "API pública de solo lectura de RetroNexus: comunidades retro y comprobación de spoilers.",
+    "description": "API pública de RetroNexus, plataforma de comunidades de videojuegos retro con protección de spoilers. No requiere autenticación. Los datos son de ejemplo mientras el proyecto (DAW 2) no tenga backend completo. La comprobación de spoilers se simula con palabras clave.",
+    "contact": { "name": "RetroNexus", "url": "https://web-prin.vercel.app/contact" }
+  },
+  "servers": [{ "url": "https://web-prin.vercel.app" }],
+  "externalDocs": { "description": "Documentación para desarrolladores", "url": "https://web-prin.vercel.app/developers" },
+  "tags": [
+    { "name": "Comunidades", "description": "Catálogo de comunidades de videojuegos retro." },
+    { "name": "Escudo anti-spoilers", "description": "Comprobación de spoilers según el progreso del jugador." }
+  ],
+  "paths": {
+    "/api/v1/communities": {
+      "get": {
+        "operationId": "listCommunities",
+        "tags": ["Comunidades"],
+        "summary": "Listar comunidades",
+        "description": "Devuelve las comunidades, con filtros opcionales por consola y texto.",
+        "parameters": [
+          { "name": "platform", "in": "query", "required": false, "description": "Consola exacta, p. ej. \"Nintendo 64\".", "schema": { "type": "string" } },
+          { "name": "q", "in": "query", "required": false, "description": "Texto a buscar en el nombre, la consola o el género (sin distinguir tildes).", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de comunidades.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["count", "data"],
+                  "properties": {
+                    "count": { "type": "integer" },
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Community" } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/communities/{id}": {
+      "get": {
+        "operationId": "getCommunity",
+        "tags": ["Comunidades"],
+        "summary": "Ver una comunidad",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "description": "Identificador, p. ej. \"zelda-oot\".", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ficha de la comunidad.",
+            "content": { "application/json": { "schema": { "type": "object", "required": ["data"], "properties": { "data": { "$ref": "#/components/schemas/Community" } } } } }
+          },
+          "404": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    },
+    "/api/v1/spoiler-check": {
+      "post": {
+        "operationId": "checkSpoiler",
+        "tags": ["Escudo anti-spoilers"],
+        "summary": "Comprobar si un mensaje es spoiler",
+        "description": "Indica si un texto revelaría algo posterior al checkpoint del jugador. Checkpoints: 0 Inicio, 1 Primer tramo, 2 Mitad del viaje, 3 Recta final, 4 Créditos vistos.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SpoilerCheckRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Resultado de la comprobación.",
+            "content": { "application/json": { "schema": { "type": "object", "required": ["data"], "properties": { "data": { "$ref": "#/components/schemas/SpoilerCheckResult" } } } } }
+          },
+          "400": { "$ref": "#/components/responses/Problem" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Community": {
+        "type": "object",
+        "required": ["id", "name", "platform", "year", "genre"],
+        "properties": {
+          "id": { "type": "string", "examples": ["zelda-oot"] },
+          "name": { "type": "string" },
+          "shortName": { "type": "string" },
+          "platform": { "type": "string", "examples": ["Nintendo 64"] },
+          "year": { "type": "integer" },
+          "genre": { "type": "string" },
+          "members": { "type": "integer" },
+          "online": { "type": "integer" },
+          "description": { "type": "string" },
+          "hotTopics": { "type": "array", "items": { "type": "string" } },
+          "spoilerShieldDemo": { "type": "boolean", "description": "Si el juego tiene datos para /api/v1/spoiler-check." },
+          "url": { "type": "string", "format": "uri" }
+        }
+      },
+      "SpoilerCheckRequest": {
+        "type": "object",
+        "required": ["game", "progress", "text"],
+        "properties": {
+          "game": { "type": "string", "enum": ["super-metroid", "zelda-oot", "pokemon-rb"] },
+          "progress": { "type": "integer", "minimum": 0, "maximum": 4 },
+          "text": { "type": "string", "minLength": 1, "maxLength": 1000 }
+        },
+        "additionalProperties": false
+      },
+      "Checkpoint": {
+        "type": "object",
+        "properties": { "index": { "type": "integer" }, "label": { "type": "string" } }
+      },
+      "SpoilerCheckResult": {
+        "type": "object",
+        "properties": {
+          "game": { "type": "string" },
+          "progress": { "$ref": "#/components/schemas/Checkpoint" },
+          "detectedCheckpoint": { "$ref": "#/components/schemas/Checkpoint" },
+          "isSpoiler": { "type": "boolean" },
+          "matchedKeywords": { "type": "array", "items": { "type": "string" } },
+          "method": { "type": "string", "enum": ["keywords"] },
+          "note": { "type": "string" }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "Error en formato RFC 9457.",
+        "properties": {
+          "type": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "status": { "type": "integer" },
+          "detail": { "type": "string" },
+          "code": { "type": "string" }
+        }
+      }
+    },
+    "responses": {
+      "Problem": {
+        "description": "Error",
+        "content": { "application/problem+json": { "schema": { "$ref": "#/components/schemas/Problem" } } }
+      }
+    }
+  }
+}

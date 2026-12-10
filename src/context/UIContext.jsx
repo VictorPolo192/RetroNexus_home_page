@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useWebMCP } from "../hooks/useWebMCP";
 import { getCommunity } from "../data/communities";
 import { scrollToId } from "../utils/helpers";
 
@@ -43,6 +44,9 @@ export function UIProvider({ children }) {
     setExploreOpen(false);
     setTimeout(() => scrollToId("escudo"), 80);
   }, []);
+
+  // Herramientas para agentes de IA del navegador (WebMCP)
+  useWebMCP({ openCommunity, goToShield });
 
   const value = useMemo(
     () => ({

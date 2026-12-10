@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>API para desarrolladores · RetroNexus</title>
+    <meta name="description" content="Documentación de la API pública de RetroNexus y de su servidor MCP: comunidades retro y comprobación de spoilers." />
+    <link rel="canonical" href="https://web-prin.vercel.app/developers" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="API para desarrolladores · RetroNexus" />
+    <meta property="og:url" content="https://web-prin.vercel.app/developers" />
+    <meta property="og:image" content="https://web-prin.vercel.app/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/pages.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />Retro<span>Nexus</span></a>
+      <nav aria-label="Páginas">
+        <a href="/">Inicio</a>
+        <a href="/developers" aria-current="page">API</a>
+        <a href="/about">Sobre</a>
+        <a href="/contact">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">Desarrolladores</p>
+      <h1>API pública de RetroNexus</h1>
+      <p>
+        RetroNexus ofrece una API REST de solo lectura y un servidor MCP para que aplicaciones y agentes de IA
+        puedan consultar las comunidades de videojuegos retro y comprobar si un mensaje es un spoiler para un
+        jugador concreto. <strong>No necesita autenticación</strong> y admite peticiones desde cualquier origen (CORS).
+      </p>
+      <p>
+        Estado: los datos son de ejemplo mientras el proyecto (DAW 2) no tenga su backend completo, y la
+        comprobación de spoilers usa una clasificación por palabras clave en lugar del modelo de IA definitivo.
+      </p>
+
+      <div class="card">
+        <h2 style="margin-top:0">Recursos</h2>
+        <ul>
+          <li>URL base: <code>https://web-prin.vercel.app/api/v1</code></li>
+          <li>Especificación OpenAPI 3.1: <a href="/openapi.json">/openapi.json</a></li>
+          <li>Catálogo de APIs (RFC 9727): <a href="/.well-known/api-catalog">/.well-known/api-catalog</a></li>
+          <li>Servidor MCP: <code>https://web-prin.vercel.app/mcp</code> (<a href="/.well-known/mcp.json">ficha del servidor</a>)</li>
+          <li>Resumen para agentes: <a href="/llms.txt">/llms.txt</a></li>
+        </ul>
+      </div>
+
+      <h2 id="endpoints">Endpoints</h2>
+      <h3>GET /api/v1/communities</h3>
+      <p>Lista las comunidades. Filtros opcionales: <code>platform</code> (p. ej. <code>Nintendo 64</code>) y <code>q</code> (texto en nombre, consola o género).</p>
+      <pre><code>curl "https://web-prin.vercel.app/api/v1/communities?platform=Game%20Boy"</code></pre>
+
+      <h3>GET /api/v1/communities/{id}</h3>
+      <p>Ficha de una comunidad: juego, consola, año, miembros, descripción y temas calientes. Ids: <code>zelda-oot</code>, <code>pokemon-rb</code>, <code>super-metroid</code>, <code>banjo</code>, <code>mario64</code>, <code>mother3</code>.</p>
+      <pre><code>curl https://web-prin.vercel.app/api/v1/communities/zelda-oot</code></pre>
+
+      <h3>POST /api/v1/spoiler-check</h3>
+      <p>
+        Indica si un texto revelaría algo posterior al checkpoint del jugador. Juegos con datos:
+        <code>super-metroid</code>, <code>zelda-oot</code> y <code>pokemon-rb</code>. Checkpoints: 0 Inicio,
+        1 Primer tramo, 2 Mitad del viaje, 3 Recta final, 4 Créditos vistos.
+      </p>
+      <pre><code>curl -X POST https://web-prin.vercel.app/api/v1/spoiler-check \
+  -H "Content-Type: application/json" \
+  -d '{"game":"zelda-oot","progress":1,"text":"La batalla final contra Ganon"}'</code></pre>
+      <p>Respuesta: <code>isSpoiler</code>, el checkpoint detectado y las palabras clave encontradas.</p>
+
+      <h2 id="errors">Errores</h2>
+      <p>
+        Los errores siguen el formato RFC 9457 (<code>application/problem+json</code>) con los campos
+        <code>status</code>, <code>code</code> y <code>detail</code>. Códigos: <code>community_not_found</code> (404),
+        <code>unknown_game</code>, <code>invalid_progress</code>, <code>missing_text</code>, <code>text_too_long</code> e
+        <code>invalid_json</code> (400).
+      </p>
+
+      <h2 id="mcp">Servidor MCP</h2>
+      <p>
+        Conecta cualquier cliente MCP (Claude, ChatGPT, editores con agentes…) a
+        <code>https://web-prin.vercel.app/mcp</code> con transporte Streamable HTTP. No requiere autenticación.
+        Herramientas disponibles:
+      </p>
+      <ul>
+        <li><strong>list_communities</strong>: lista comunidades, con filtros por consola o texto.</li>
+        <li><strong>get_community</strong>: ficha de una comunidad por su id.</li>
+        <li><strong>check_spoiler</strong>: comprueba si un mensaje es spoiler para un checkpoint.</li>
+      </ul>
+
+      <h2 id="webmcp">WebMCP en la página de inicio</h2>
+      <p>
+        Los navegadores con soporte para WebMCP pueden usar herramientas registradas por la propia página de
+        inicio: buscar comunidades, abrir la ficha de una comunidad y probar el escudo anti-spoilers.
+      </p>
+    </main>
+
+    <footer>RetroNexus · Proyecto de DAW 2. ¿Dudas sobre la API? <a href="/contact">Contacto</a>.</footer>
+  </body>
+</html>

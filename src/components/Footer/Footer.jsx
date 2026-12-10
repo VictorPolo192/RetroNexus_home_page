@@ -40,6 +40,7 @@ export default function Footer() {
             <li><a href="#escudo">Escudo anti-spoilers</a></li>
             <li><a href="#actividad">Actividad</a></li>
             <li><a href="#salon">Ranking y retos</a></li>
+            <li><a href="/developers">API para desarrolladores</a></li>
           </ul>
         </nav>
 

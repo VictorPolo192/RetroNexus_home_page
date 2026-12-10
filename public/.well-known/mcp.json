@@ -1,0 +1,17 @@
+{
+  "name": "retronexus",
+  "title": "RetroNexus",
+  "version": "1.0.0",
+  "description": "Servidor MCP de RetroNexus: consulta comunidades de videojuegos retro y comprueba si un mensaje es spoiler según el progreso del jugador.",
+  "websiteUrl": "https://web-prin.vercel.app/",
+  "documentationUrl": "https://web-prin.vercel.app/developers#mcp",
+  "transport": { "type": "streamable-http", "url": "https://web-prin.vercel.app/mcp" },
+  "remotes": [{ "type": "streamable-http", "url": "https://web-prin.vercel.app/mcp" }],
+  "authentication": { "required": false },
+  "capabilities": { "tools": { "listChanged": false } },
+  "tools": [
+    { "name": "list_communities", "description": "Lista las comunidades de videojuegos retro, con filtros por consola o texto." },
+    { "name": "get_community", "description": "Devuelve la ficha de una comunidad por su id." },
+    { "name": "check_spoiler", "description": "Indica si un mensaje sería spoiler para un checkpoint de progreso." }
+  ]
+}

@@ -41,6 +41,12 @@ Proyecto académico de DAW 2. Estado: prototipo de la página de inicio. Todaví
 
 No es adecuado para comprar juegos, descargar ROMs ni ver partidas en directo.
 
+## API y MCP
+
+- [Documentación de la API](${SITE}/developers)
+- [OpenAPI 3.1](${SITE}/openapi.json)
+- Servidor MCP: ${SITE}/mcp
+
 ## Más información
 
 - [Resumen para agentes (llms.txt)](${SITE}/llms.txt)
@@ -93,6 +99,38 @@ Versión del 10 de diciembre de 2026.
 [Volver al inicio](${SITE}/)
 `;
 
+export const DEVELOPERS_MD = `# API pública de RetroNexus
+
+API REST de solo lectura y servidor MCP. Sin autenticación y con CORS abierto. Datos de ejemplo; la comprobación de spoilers se simula con palabras clave.
+
+- URL base: ${SITE}/api/v1
+- OpenAPI 3.1: ${SITE}/openapi.json
+- Catálogo de APIs (RFC 9727): ${SITE}/.well-known/api-catalog
+- Servidor MCP (Streamable HTTP): ${SITE}/mcp
+
+## Endpoints
+
+- \`GET /api/v1/communities?platform=&q=\`: lista de comunidades.
+- \`GET /api/v1/communities/{id}\`: ficha de una comunidad (zelda-oot, pokemon-rb, super-metroid, banjo, mario64, mother3).
+- \`POST /api/v1/spoiler-check\` con \`{ "game", "progress", "text" }\`: indica si el texto es spoiler para ese checkpoint (0 Inicio … 4 Créditos vistos). Juegos: super-metroid, zelda-oot, pokemon-rb.
+
+\`\`\`bash
+curl -X POST ${SITE}/api/v1/spoiler-check \\
+  -H "Content-Type: application/json" \\
+  -d '{"game":"zelda-oot","progress":1,"text":"La batalla final contra Ganon"}'
+\`\`\`
+
+## Errores
+
+Formato RFC 9457 (\`application/problem+json\`): community_not_found (404), unknown_game, invalid_progress, missing_text, text_too_long, invalid_json (400).
+
+## Herramientas MCP
+
+- \`list_communities\`: lista comunidades con filtros.
+- \`get_community\`: ficha de una comunidad.
+- \`check_spoiler\`: comprueba si un mensaje es spoiler.
+`;
+
 export const NOT_FOUND_MD = `# 404 · Página no encontrada
 
 La ruta solicitada no existe en RetroNexus.
@@ -107,5 +145,6 @@ export const MARKDOWN_PAGES = {
   "/": HOME_MD,
   "/about": ABOUT_MD,
   "/contact": CONTACT_MD,
-  "/privacy": PRIVACY_MD
+  "/privacy": PRIVACY_MD,
+  "/developers": DEVELOPERS_MD
 };

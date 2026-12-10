@@ -40,17 +40,26 @@ export default function Communities() {
               </button>
             ))}
           </div>
-          <label className="communities__search">
+          {/* toolname/tooldescription: WebMCP declarativo, para que los agentes del navegador sepan usar este buscador */}
+          <form
+            className="communities__search"
+            role="search"
+            toolname="search_communities"
+            tooldescription="Busca comunidades de videojuegos retro de RetroNexus por nombre del juego, consola o género."
+            onSubmit={(e) => e.preventDefault()}
+          >
             <Icon name="search" />
-            <span className="sr-only">Buscar comunidad</span>
+            <label htmlFor="community-search" className="sr-only">Buscar comunidad</label>
             <input
+              id="community-search"
+              name="q"
               type="search"
               className="input"
               placeholder="Buscar juego o género…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-          </label>
+          </form>
         </Reveal>
 
         <p className="sr-only" aria-live="polite">
