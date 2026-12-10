@@ -9,28 +9,104 @@
   "description": "Servidor MCP de RetroNexus: consulta comunidades de videojuegos retro y comprueba si un mensaje es spoiler según el progreso del jugador.",
   "documentationUrl": "https://web-prin.vercel.app/developers#mcp",
   "websiteUrl": "https://web-prin.vercel.app/",
-  "transport": { "type": "streamable-http", "endpoint": "https://web-prin.vercel.app/mcp" },
-  "remotes": [{ "type": "streamable-http", "url": "https://web-prin.vercel.app/mcp" }],
-  "authentication": { "required": false, "schemes": [] },
-  "capabilities": { "tools": { "listChanged": false } },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://web-prin.vercel.app/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://web-prin.vercel.app/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    }
+  },
   "tools": [
     {
       "name": "list_communities",
       "title": "Listar comunidades",
       "description": "Lista las comunidades de videojuegos retro, con filtros opcionales por consola (platform) o texto (q).",
-      "annotations": { "readOnlyHint": true }
+      "annotations": {
+        "readOnlyHint": true
+      }
     },
     {
       "name": "get_community",
       "title": "Ver comunidad",
       "description": "Devuelve la ficha de una comunidad por su id (zelda-oot, pokemon-rb, super-metroid, banjo, mario64, mother3).",
-      "annotations": { "readOnlyHint": true }
+      "annotations": {
+        "readOnlyHint": true
+      }
     },
     {
       "name": "check_spoiler",
       "title": "Comprobar spoiler",
       "description": "Indica si un mensaje sería spoiler para un checkpoint de progreso (0 Inicio … 4 Créditos vistos). Juegos: super-metroid, zelda-oot, pokemon-rb.",
-      "annotations": { "readOnlyHint": true }
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "check_spoiler_batch",
+      "title": "Comprobar varios spoilers",
+      "description": "Comprueba hasta 50 mensajes de una vez.",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_doc",
+      "title": "Leer documentación",
+      "description": "Devuelve en Markdown una página de documentación (home, developers, about, privacy, contact).",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "search_docs",
+      "title": "Buscar en la documentación",
+      "description": "Busca un texto en la documentación y devuelve los apartados que lo contienen.",
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://web-prin.vercel.app/index.md",
+      "name": "home",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://web-prin.vercel.app/developers.md",
+      "name": "developers",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://web-prin.vercel.app/about.md",
+      "name": "about",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://web-prin.vercel.app/privacy.md",
+      "name": "privacy",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://web-prin.vercel.app/contact.md",
+      "name": "contact",
+      "mimeType": "text/markdown"
     }
   ]
 }

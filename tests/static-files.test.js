@@ -34,6 +34,22 @@ test("ficheros JSON públicos válidos", () => {
   const openapi = JSON.parse(read("public/openapi.json"));
   assert.equal(openapi.openapi, "3.1.0");
   assert.ok(openapi.paths["/api/v1/communities/{id}"]);
+  assert.ok(openapi.paths["/api/v1/spoiler-check/batch"]);
+  assert.ok(openapi.components.parameters.IdempotencyKey);
+});
+
+test("ard.json: cada entrada con trustManifest e identidad en el propio dominio", () => {
+  const ard = JSON.parse(read("public/.well-known/ard.json"));
+  for (const e of ard.entries) {
+    assert.match(e.identifier, /^urn:air:web-prin\.vercel\.app:/);
+    assert.match(e.trustManifest.identity, /^https:\/\/web-prin\.vercel\.app\//);
+    assert.ok(e.representativeQueries.length >= 2 && e.representativeQueries.length <= 5);
+  }
+});
+
+test("vercel.json: la reescritura del lote va antes que la genérica de /api", () => {
+  const sources = JSON.parse(read("vercel.json")).rewrites.map((r) => r.source);
+  assert.ok(sources.indexOf("/api/v1/spoiler-check/batch") < sources.indexOf("/api/(.*)"));
 });
 
 test("index.html: JSON-LD con identidad de la aplicación y enlace alternate a Markdown", () => {

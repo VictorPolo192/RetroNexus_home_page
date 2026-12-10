@@ -4,6 +4,7 @@ import * as index from "../api/v1/index.js";
 import * as communities from "../api/v1/communities.js";
 import * as community from "../api/v1/community.js";
 import * as spoilerCheck from "../api/v1/spoiler-check.js";
+import * as spoilerBatch from "../api/v1/spoiler-check-batch.js";
 import * as notFound from "../api/not-found.js";
 import * as mcp from "../api/mcp.js";
 
@@ -17,7 +18,42 @@ test("GET /api/v1 → índice JSON", async () => {
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.authentication, "none");
-  assert.equal(body.endpoints.length, 3);
+  assert.equal(body.endpoints.length, 4);
+});
+
+test("POST /api/v1/spoiler-check devuelve la Idempotency-Key recibida", async () => {
+  const req = new Request(B + "/api/v1/spoiler-check", {
+    method: "POST",
+    headers: { "content-type": "application/json", "idempotency-key": "abc-123" },
+    body: JSON.stringify({ game: "zelda-oot", progress: 0, text: "Hola" })
+  });
+  const res = await spoilerCheck.POST(req);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("idempotency-key"), "abc-123");
+});
+
+test("POST /api/v1/spoiler-check/batch comprueba varios mensajes y aísla los errores", async () => {
+  const res = await spoilerBatch.POST(postJson("/api/v1/spoiler-check/batch", {
+    checks: [
+      { game: "zelda-oot", progress: 1, text: "El rancho es precioso" },
+      { game: "zelda-oot", progress: 1, text: "La batalla final contra Ganon" },
+      { game: "nope", progress: 1, text: "x" }
+    ]
+  }));
+  assert.equal(res.status, 200);
+  const { data } = await res.json();
+  assert.equal(data.count, 3);
+  assert.equal(data.spoilers, 1);
+  assert.equal(data.errors, 1);
+  assert.deepEqual(data.results.map((r) => r.ok), [true, true, false]);
+  assert.equal(data.results[2].error.code, "unknown_game");
+});
+
+test("POST /api/v1/spoiler-check/batch valida el lote", async () => {
+  const empty = await spoilerBatch.POST(postJson("/api/v1/spoiler-check/batch", { checks: [] }));
+  assert.equal((await empty.json()).code, "missing_checks");
+  const big = await spoilerBatch.POST(postJson("/api/v1/spoiler-check/batch", { checks: Array(51).fill({ game: "zelda-oot", progress: 0, text: "a" }) }));
+  assert.equal((await big.json()).code, "batch_too_large");
 });
 
 test("GET /api/v1/communities lista y filtra", async () => {
@@ -95,11 +131,37 @@ test("MCP: initialize, tools/list y tools/call", async () => {
   assert.equal(notification.status, 202);
 
   const list = await (await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
-  assert.deepEqual(list.result.tools.map((t) => t.name), ["list_communities", "get_community", "check_spoiler"]);
+  assert.deepEqual(list.result.tools.map((t) => t.name), [
+    "list_communities", "get_community", "check_spoiler", "check_spoiler_batch", "get_doc", "search_docs"
+  ]);
+  assert.ok(init.result.capabilities.resources, "el servidor anuncia recursos");
 
   const call = await (await rpc({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "check_spoiler", arguments: { game: "pokemon-rb", progress: 0, text: "El campeón es tu rival" } } })).json();
   assert.equal(call.result.structuredContent.isSpoiler, true);
 
   const unknown = await (await rpc({ jsonrpc: "2.0", id: 4, method: "nope" })).json();
   assert.equal(unknown.error.code, -32601);
+});
+
+test("MCP: documentación por herramientas y recursos", async () => {
+  const rpc = async (msg) => (await mcp.POST(postJson("/mcp", msg))).json();
+
+  const doc = await rpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_doc", arguments: { page: "developers" } } });
+  assert.match(doc.result.content[0].text, /^# API pública de RetroNexus/);
+
+  const search = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "search_docs", arguments: { query: "idempotency" } } });
+  assert.ok(search.result.structuredContent.count >= 1);
+
+  const batch = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "check_spoiler_batch", arguments: { checks: [{ game: "super-metroid", progress: 0, text: "Ridley en Norfair" }] } } });
+  assert.equal(batch.result.structuredContent.spoilers, 1);
+
+  const resources = await rpc({ jsonrpc: "2.0", id: 4, method: "resources/list" });
+  assert.equal(resources.result.resources.length, 5);
+  const uri = resources.result.resources.find((r) => r.name === "home").uri;
+  const read = await rpc({ jsonrpc: "2.0", id: 5, method: "resources/read", params: { uri } });
+  assert.equal(read.result.contents[0].mimeType, "text/markdown");
+  assert.match(read.result.contents[0].text, /^# RetroNexus/);
+
+  const missing = await rpc({ jsonrpc: "2.0", id: 6, method: "resources/read", params: { uri: "https://x/nada.md" } });
+  assert.equal(missing.error.code, -32002);
 });

@@ -4,14 +4,44 @@
 import {
   API_VERSION,
   CHECKPOINT_LIST,
+  MAX_BATCH,
   SHIELD_GAME_IDS,
   SITE,
   checkSpoiler,
+  checkSpoilerBatch,
   findCommunity,
   listCommunities
 } from "./_lib/retronexus.js";
+import { MARKDOWN_PAGES } from "../agent/markdown.js";
 
 const SUPPORTED_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
+
+/* Documentación expuesta por MCP: las mismas páginas que /index.md, /developers.md… */
+const DOCS = {
+  home: { path: "/", title: "RetroNexus: qué es y cuándo usarlo" },
+  developers: { path: "/developers", title: "API pública y servidor MCP" },
+  about: { path: "/about", title: "Sobre RetroNexus" },
+  privacy: { path: "/privacy", title: "Privacidad" },
+  contact: { path: "/contact", title: "Contacto" }
+};
+const docUri = (id) => `${SITE}${id === "home" ? "/index.md" : `${DOCS[id].path}.md`}`;
+const docText = (id) => MARKDOWN_PAGES[DOCS[id].path];
+
+/** Busca en la documentación y devuelve los apartados (##) que contienen el texto */
+function searchDocs(query) {
+  const q = String(query ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  if (!q) return [];
+  const hits = [];
+  for (const id of Object.keys(DOCS)) {
+    for (const section of docText(id).split(/\n(?=## )/)) {
+      const plain = section.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      if (plain.includes(q)) {
+        hits.push({ doc: id, uri: docUri(id), heading: section.split("\n")[0].replace(/^#+\s*/, ""), excerpt: section.slice(0, 600) });
+      }
+    }
+  }
+  return hits.slice(0, 10);
+}
 
 const TOOLS = [
   {
@@ -57,8 +87,66 @@ const TOOLS = [
       additionalProperties: false
     },
     annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "check_spoiler_batch",
+    title: "Comprobar varios spoilers",
+    description: `Comprueba hasta ${MAX_BATCH} mensajes de una vez (por ejemplo, todo un chat). Cada elemento devuelve su resultado o su error por separado.`,
+    inputSchema: {
+      type: "object",
+      properties: {
+        checks: {
+          type: "array",
+          minItems: 1,
+          maxItems: MAX_BATCH,
+          items: {
+            type: "object",
+            properties: {
+              game: { type: "string", enum: SHIELD_GAME_IDS },
+              progress: { type: "integer", minimum: 0, maximum: CHECKPOINT_LIST.length - 1 },
+              text: { type: "string", maxLength: 1000 }
+            },
+            required: ["game", "progress", "text"]
+          }
+        }
+      },
+      required: ["checks"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "get_doc",
+    title: "Leer documentación",
+    description: "Devuelve en Markdown una página de documentación de RetroNexus: home (qué es y cuándo usarlo), developers (API y MCP), about, privacy o contact.",
+    inputSchema: {
+      type: "object",
+      properties: { page: { type: "string", enum: Object.keys(DOCS) } },
+      required: ["page"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false }
+  },
+  {
+    name: "search_docs",
+    title: "Buscar en la documentación",
+    description: "Busca un texto en la documentación de RetroNexus y devuelve los apartados que lo contienen, con su enlace.",
+    inputSchema: {
+      type: "object",
+      properties: { query: { type: "string", minLength: 2, description: "Texto a buscar, p. ej. \"spoiler-check\" o \"privacidad\"." } },
+      required: ["query"],
+      additionalProperties: false
+    },
+    annotations: { readOnlyHint: true, openWorldHint: false }
   }
 ];
+
+const RESOURCES = Object.entries(DOCS).map(([id, d]) => ({
+  uri: docUri(id),
+  name: id,
+  title: d.title,
+  mimeType: "text/markdown"
+}));
 
 const HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -93,6 +181,22 @@ function callTool(name, args = {}) {
       const { result, error } = checkSpoiler(args);
       return error ? toolResult({ error: error.message }, true) : toolResult(result);
     }
+    case "check_spoiler_batch": {
+      const { result, error } = checkSpoilerBatch(args.checks);
+      return error ? toolResult({ error: error.message }, true) : toolResult(result);
+    }
+    case "get_doc": {
+      if (!DOCS[args.page]) return toolResult({ error: `Página desconocida. Usa una de: ${Object.keys(DOCS).join(", ")}.` }, true);
+      return {
+        content: [{ type: "text", text: docText(args.page) }],
+        structuredContent: { page: args.page, uri: docUri(args.page), markdown: docText(args.page) },
+        isError: false
+      };
+    }
+    case "search_docs": {
+      const hits = searchDocs(args.query);
+      return toolResult({ query: args.query, count: hits.length, results: hits });
+    }
     default:
       return null;
   }
@@ -110,16 +214,25 @@ function handleMessage(msg) {
       const requested = msg.params?.protocolVersion;
       return rpcResult(msg.id, {
         protocolVersion: SUPPORTED_VERSIONS.includes(requested) ? requested : SUPPORTED_VERSIONS[0],
-        capabilities: { tools: { listChanged: false } },
+        capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
         serverInfo: { name: "retronexus", title: "RetroNexus", version: API_VERSION, websiteUrl: SITE },
         instructions:
-          "RetroNexus es una plataforma de comunidades de videojuegos retro con protección de spoilers. Usa list_communities para recomendar comunidades y check_spoiler para saber si un mensaje revelaría algo que el jugador aún no ha visto."
+          "RetroNexus es una plataforma de comunidades de videojuegos retro con protección de spoilers. Usa list_communities para recomendar comunidades, check_spoiler (o check_spoiler_batch para varios mensajes) para saber si un mensaje revelaría algo que el jugador aún no ha visto, y get_doc / search_docs o los recursos para leer la documentación."
       });
     }
     case "ping":
       return rpcResult(msg.id, {});
     case "tools/list":
       return rpcResult(msg.id, { tools: TOOLS });
+    case "resources/list":
+      return rpcResult(msg.id, { resources: RESOURCES });
+    case "resources/templates/list":
+      return rpcResult(msg.id, { resourceTemplates: [] });
+    case "resources/read": {
+      const res = RESOURCES.find((r) => r.uri === msg.params?.uri);
+      if (!res) return rpcError(msg.id, -32002, `Recurso no encontrado: ${msg.params?.uri}`);
+      return rpcResult(msg.id, { contents: [{ uri: res.uri, mimeType: "text/markdown", text: docText(res.name) }] });
+    }
     case "tools/call": {
       const result = callTool(msg.params?.name, msg.params?.arguments);
       return result ? rpcResult(msg.id, result) : rpcError(msg.id, -32602, `Herramienta desconocida: ${msg.params?.name}`);

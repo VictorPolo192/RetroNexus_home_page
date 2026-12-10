@@ -5,27 +5,63 @@
       "displayName": "RetroNexus MCP Server",
       "type": "application/mcp-server+json",
       "url": "https://web-prin.vercel.app/.well-known/mcp/server-card.json",
-      "capabilities": ["list_communities", "get_community", "check_spoiler"],
+      "capabilities": [
+        "list_communities",
+        "get_community",
+        "check_spoiler",
+        "check_spoiler_batch",
+        "get_doc",
+        "search_docs"
+      ],
       "description": "Servidor MCP de RetroNexus: consulta comunidades de videojuegos retro y comprueba si un mensaje es spoiler según el progreso del jugador.",
       "representativeQueries": [
         "find a fan community for Ocarina of Time",
         "is this message a spoiler if I am at the start of Pokémon Red",
         "comunidades de juegos retro de Nintendo 64",
         "¿esto es un spoiler de Super Metroid?"
-      ]
+      ],
+      "trustManifest": {
+        "identity": "https://web-prin.vercel.app/",
+        "publisher": {
+          "name": "RetroNexus",
+          "url": "https://web-prin.vercel.app/about"
+        },
+        "provenance": {
+          "sourceRepository": "https://github.com/VictorPolo192/RetroNexus_home_page",
+          "deployedFrom": "https://web-prin.vercel.app/"
+        },
+        "attestations": []
+      }
     },
     {
       "identifier": "urn:air:web-prin.vercel.app:api:retronexus",
       "displayName": "RetroNexus REST API",
       "type": "application/vnd.oai.openapi+json",
       "url": "https://web-prin.vercel.app/openapi.json",
-      "capabilities": ["listCommunities", "getCommunity", "checkSpoiler"],
+      "capabilities": [
+        "listCommunities",
+        "getCommunity",
+        "checkSpoiler",
+        "checkSpoilerBatch"
+      ],
       "description": "API REST pública y de solo lectura de RetroNexus: comunidades de videojuegos retro y comprobación de spoilers.",
       "representativeQueries": [
         "list retro game communities on Game Boy",
         "check if a message spoils Super Metroid for a beginner",
         "API de comunidades de videojuegos retro"
-      ]
+      ],
+      "trustManifest": {
+        "identity": "https://web-prin.vercel.app/",
+        "publisher": {
+          "name": "RetroNexus",
+          "url": "https://web-prin.vercel.app/about"
+        },
+        "provenance": {
+          "sourceRepository": "https://github.com/VictorPolo192/RetroNexus_home_page",
+          "deployedFrom": "https://web-prin.vercel.app/"
+        },
+        "attestations": []
+      }
     }
   ]
 }

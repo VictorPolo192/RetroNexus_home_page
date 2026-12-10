@@ -110,9 +110,10 @@ API REST de solo lectura y servidor MCP. Sin autenticación y con CORS abierto. 
 
 ## Endpoints
 
-- \`GET /api/v1/communities?platform=&q=\`: lista de comunidades.
+- \`GET /api/v1/communities?platform=&q=&limit=&cursor=\`: lista de comunidades, paginada por cursor (\`nextCursor\`).
 - \`GET /api/v1/communities/{id}\`: ficha de una comunidad (zelda-oot, pokemon-rb, super-metroid, banjo, mario64, mother3).
 - \`POST /api/v1/spoiler-check\` con \`{ "game", "progress", "text" }\`: indica si el texto es spoiler para ese checkpoint (0 Inicio … 4 Créditos vistos). Juegos: super-metroid, zelda-oot, pokemon-rb.
+- \`POST /api/v1/spoiler-check/batch\` con \`{ "checks": [...] }\`: hasta 50 comprobaciones en una petición.
 
 \`\`\`bash
 curl -X POST ${SITE}/api/v1/spoiler-check \\
@@ -120,15 +121,25 @@ curl -X POST ${SITE}/api/v1/spoiler-check \\
   -d '{"game":"zelda-oot","progress":1,"text":"La batalla final contra Ganon"}'
 \`\`\`
 
+## Reintentos seguros (Idempotency-Key)
+
+Las operaciones POST no tienen efectos secundarios. Aceptan la cabecera opcional \`Idempotency-Key\` y la devuelven en la respuesta.
+
+## Entorno de pruebas (sandbox)
+
+Toda la API es de solo lectura con datos de ejemplo: se puede probar directamente en producción sin riesgo.
+
 ## Errores
 
-Formato RFC 9457 (\`application/problem+json\`): community_not_found (404), unknown_game, invalid_progress, missing_text, text_too_long, invalid_json (400).
+Formato RFC 9457 (\`application/problem+json\`): community_not_found y endpoint_not_found (404); unknown_game, invalid_progress, missing_text, text_too_long, invalid_limit, invalid_cursor, missing_checks, batch_too_large e invalid_json (400).
 
 ## Herramientas MCP
 
 - \`list_communities\`: lista comunidades con filtros.
 - \`get_community\`: ficha de una comunidad.
 - \`check_spoiler\`: comprueba si un mensaje es spoiler.
+- \`check_spoiler_batch\`: comprueba hasta 50 mensajes de una vez.
+- \`get_doc\` y \`search_docs\`: leen y buscan en esta documentación (también disponible como recursos MCP).
 `;
 
 export const NOT_FOUND_MD = `# 404 · Página no encontrada

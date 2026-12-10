@@ -78,12 +78,37 @@
   -d '{"game":"zelda-oot","progress":1,"text":"La batalla final contra Ganon"}'</code></pre>
       <p>Respuesta: <code>isSpoiler</code>, el checkpoint detectado y las palabras clave encontradas.</p>
 
+      <h3>POST /api/v1/spoiler-check/batch</h3>
+      <p>
+        Comprueba hasta 50 mensajes en una sola petición, por ejemplo todos los de un chat. Cada elemento se valida
+        por separado: si uno no es válido, devuelve su error sin hacer fallar a los demás.
+      </p>
+      <pre><code>curl -X POST https://web-prin.vercel.app/api/v1/spoiler-check/batch \
+  -H "Content-Type: application/json" \
+  -d '{"checks":[{"game":"zelda-oot","progress":1,"text":"El rancho es precioso"},
+                {"game":"zelda-oot","progress":1,"text":"La batalla final contra Ganon"}]}'</code></pre>
+
+      <h2 id="idempotency">Reintentos seguros (Idempotency-Key)</h2>
+      <p>
+        Las operaciones <code>POST</code> no guardan ni cambian nada: repetirlas siempre da el mismo resultado. Aun así
+        aceptan la cabecera opcional <code>Idempotency-Key</code> y la devuelven en la respuesta, para que un agente
+        pueda reintentar tras un fallo de red y relacionar cada respuesta con su petición.
+      </p>
+
+      <h2 id="sandbox">Entorno de pruebas (sandbox)</h2>
+      <p>
+        No hace falta un entorno aparte: toda la API es de solo lectura y usa datos de ejemplo, así que puedes probar
+        cualquier endpoint directamente en <code>https://web-prin.vercel.app</code> sin riesgo de modificar datos
+        reales. Cuando existan operaciones de escritura, se publicará un entorno de pruebas separado.
+      </p>
+
       <h2 id="errors">Errores</h2>
       <p>
         Los errores siguen el formato RFC 9457 (<code>application/problem+json</code>) con los campos
         <code>status</code>, <code>code</code> y <code>detail</code>. Códigos: <code>community_not_found</code> (404),
-        <code>unknown_game</code>, <code>invalid_progress</code>, <code>missing_text</code>, <code>text_too_long</code> e
-        <code>invalid_json</code> (400).
+        <code>endpoint_not_found</code> (404), <code>unknown_game</code>, <code>invalid_progress</code>,
+        <code>missing_text</code>, <code>text_too_long</code>, <code>invalid_limit</code>, <code>invalid_cursor</code>,
+        <code>missing_checks</code>, <code>batch_too_large</code> e <code>invalid_json</code> (400).
       </p>
 
       <h2 id="versioning">Versionado y retirada de versiones</h2>
@@ -107,7 +132,14 @@
         <li><strong>list_communities</strong>: lista comunidades, con filtros por consola o texto.</li>
         <li><strong>get_community</strong>: ficha de una comunidad por su id.</li>
         <li><strong>check_spoiler</strong>: comprueba si un mensaje es spoiler para un checkpoint.</li>
+        <li><strong>check_spoiler_batch</strong>: comprueba hasta 50 mensajes de una vez.</li>
+        <li><strong>get_doc</strong>: devuelve en Markdown una página de esta documentación.</li>
+        <li><strong>search_docs</strong>: busca un texto en la documentación.</li>
       </ul>
+      <p>
+        La documentación también está disponible como recursos MCP (<code>resources/list</code> y
+        <code>resources/read</code>), en Markdown.
+      </p>
 
       <h2 id="webmcp">WebMCP en la página de inicio</h2>
       <p>

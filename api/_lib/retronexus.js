@@ -93,11 +93,48 @@ export function checkSpoiler({ game, progress, text }) {
 
 export const CHECKPOINT_LIST = CHECKPOINTS.map((label, index) => ({ index, label }));
 
+export const MAX_BATCH = 50;
+
+/**
+ * Comprueba varios mensajes de una vez. Cada elemento se valida por separado:
+ * los válidos devuelven su resultado y los inválidos su error, sin que uno
+ * falle por culpa de otro.
+ */
+export function checkSpoilerBatch(checks) {
+  if (!Array.isArray(checks) || !checks.length) {
+    return { error: { status: 400, code: "missing_checks", message: `"checks" debe ser un array con al menos un elemento.` } };
+  }
+  if (checks.length > MAX_BATCH) {
+    return { error: { status: 400, code: "batch_too_large", message: `"checks" admite como máximo ${MAX_BATCH} elementos.` } };
+  }
+  const results = checks.map((input, index) => {
+    const { result, error } = checkSpoiler(input ?? {});
+    return error ? { index, ok: false, error: { code: error.code, message: error.message } } : { index, ok: true, data: result };
+  });
+  return {
+    result: {
+      count: results.length,
+      spoilers: results.filter((r) => r.ok && r.data.isSpoiler).length,
+      errors: results.filter((r) => !r.ok).length,
+      results
+    }
+  };
+}
+
+/** Cabecera Idempotency-Key de la petición, devuelta tal cual en la respuesta.
+    Las operaciones POST de esta API no tienen efectos secundarios, así que
+    repetirlas con la misma clave da siempre el mismo resultado. */
+export function idempotencyHeaders(request) {
+  const key = request.headers.get("idempotency-key");
+  return key ? { "Idempotency-Key": key.slice(0, 255) } : {};
+}
+
 /* ---------- Respuestas HTTP ---------- */
 const BASE_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Idempotency-Key",
+  "Access-Control-Expose-Headers": "Idempotency-Key, X-API-Version",
   "Cache-Control": "public, max-age=60",
   "X-API-Version": API_VERSION
 };

@@ -21,6 +21,18 @@
       "description": "Comprobar si un mensaje revelaría algo que un jugador aún no ha visto, según su checkpoint de progreso (0 Inicio … 4 Créditos vistos).",
       "how": "POST https://web-prin.vercel.app/api/v1/spoiler-check con { game, progress, text } o herramienta MCP check_spoiler",
       "url": "https://web-prin.vercel.app/developers#endpoints"
+    },
+    {
+      "name": "spoiler-check-batch",
+      "description": "Comprobar de una vez si varios mensajes (por ejemplo, todo un chat) son spoiler para un checkpoint de progreso.",
+      "how": "POST https://web-prin.vercel.app/api/v1/spoiler-check/batch con { checks: [...] } o herramienta MCP check_spoiler_batch",
+      "url": "https://web-prin.vercel.app/developers#endpoints"
+    },
+    {
+      "name": "read-docs",
+      "description": "Leer o buscar en la documentación de RetroNexus en Markdown.",
+      "how": "GET https://web-prin.vercel.app/developers.md o herramientas MCP get_doc / search_docs",
+      "url": "https://web-prin.vercel.app/developers#mcp"
     }
   ]
 }

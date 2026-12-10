@@ -5,13 +5,53 @@
   "description": "Servidor MCP de RetroNexus: consulta comunidades de videojuegos retro y comprueba si un mensaje es spoiler según el progreso del jugador.",
   "websiteUrl": "https://web-prin.vercel.app/",
   "documentationUrl": "https://web-prin.vercel.app/developers#mcp",
-  "transport": { "type": "streamable-http", "url": "https://web-prin.vercel.app/mcp" },
-  "remotes": [{ "type": "streamable-http", "url": "https://web-prin.vercel.app/mcp" }],
-  "authentication": { "required": false },
-  "capabilities": { "tools": { "listChanged": false } },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://web-prin.vercel.app/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://web-prin.vercel.app/mcp"
+    }
+  ],
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false,
+      "subscribe": false
+    }
+  },
   "tools": [
-    { "name": "list_communities", "description": "Lista las comunidades de videojuegos retro, con filtros por consola o texto." },
-    { "name": "get_community", "description": "Devuelve la ficha de una comunidad por su id." },
-    { "name": "check_spoiler", "description": "Indica si un mensaje sería spoiler para un checkpoint de progreso." }
-  ]
+    {
+      "name": "list_communities",
+      "description": "Lista las comunidades de videojuegos retro, con filtros por consola o texto."
+    },
+    {
+      "name": "get_community",
+      "description": "Devuelve la ficha de una comunidad por su id."
+    },
+    {
+      "name": "check_spoiler",
+      "description": "Indica si un mensaje sería spoiler para un checkpoint de progreso."
+    },
+    {
+      "name": "check_spoiler_batch",
+      "description": "Comprueba hasta 50 mensajes de una vez."
+    },
+    {
+      "name": "get_doc",
+      "description": "Devuelve en Markdown una página de documentación (home, developers, about, privacy, contact)."
+    },
+    {
+      "name": "search_docs",
+      "description": "Busca un texto en la documentación y devuelve los apartados que lo contienen."
+    }
+  ],
+  "serverCard": "https://web-prin.vercel.app/mcp/server-card"
 }
