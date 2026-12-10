@@ -1,0 +1,26 @@
+{
+  "name": "RetroNexus",
+  "description": "Comunidades de videojuegos retro con protección de spoilers según el progreso de cada jugador.",
+  "homepage": "https://web-prin.vercel.app/",
+  "documentation": "https://web-prin.vercel.app/developers",
+  "skills": [
+    {
+      "name": "find-retro-community",
+      "description": "Encontrar una comunidad de fans de un videojuego retro (Nintendo, Super Nintendo, Game Boy, Nintendo 64, Game Boy Advance) para hablar del juego sin spoilers.",
+      "how": "GET https://web-prin.vercel.app/api/v1/communities?q={juego} o herramienta MCP list_communities en https://web-prin.vercel.app/mcp",
+      "url": "https://web-prin.vercel.app/developers#endpoints"
+    },
+    {
+      "name": "community-details",
+      "description": "Obtener la ficha de una comunidad: consola, año, género, miembros, descripción y temas calientes.",
+      "how": "GET https://web-prin.vercel.app/api/v1/communities/{id} o herramienta MCP get_community",
+      "url": "https://web-prin.vercel.app/developers#endpoints"
+    },
+    {
+      "name": "spoiler-check",
+      "description": "Comprobar si un mensaje revelaría algo que un jugador aún no ha visto, según su checkpoint de progreso (0 Inicio … 4 Créditos vistos).",
+      "how": "POST https://web-prin.vercel.app/api/v1/spoiler-check con { game, progress, text } o herramienta MCP check_spoiler",
+      "url": "https://web-prin.vercel.app/developers#endpoints"
+    }
+  ]
+}

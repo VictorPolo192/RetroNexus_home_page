@@ -1,14 +1,21 @@
 {
   "linkset": [
     {
+      "anchor": "https://web-prin.vercel.app/.well-known/api-catalog",
+      "item": [
+        { "href": "https://web-prin.vercel.app/api/v1", "title": "RetroNexus REST API v1" },
+        { "href": "https://web-prin.vercel.app/mcp", "title": "RetroNexus MCP Server" }
+      ]
+    },
+    {
       "anchor": "https://web-prin.vercel.app/api/v1",
       "service-desc": [{ "href": "https://web-prin.vercel.app/openapi.json", "type": "application/vnd.oai.openapi+json" }],
       "service-doc": [{ "href": "https://web-prin.vercel.app/developers", "type": "text/html" }],
-      "status": [{ "href": "https://web-prin.vercel.app/api/v1/communities", "type": "application/json" }]
+      "status": [{ "href": "https://web-prin.vercel.app/api/v1", "type": "application/json" }]
     },
     {
       "anchor": "https://web-prin.vercel.app/mcp",
-      "service-desc": [{ "href": "https://web-prin.vercel.app/.well-known/mcp.json", "type": "application/json" }],
+      "service-desc": [{ "href": "https://web-prin.vercel.app/.well-known/mcp/server-card.json", "type": "application/json" }],
       "service-doc": [{ "href": "https://web-prin.vercel.app/developers#mcp", "type": "text/html" }]
     }
   ]

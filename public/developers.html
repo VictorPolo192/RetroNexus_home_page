@@ -54,7 +54,12 @@
 
       <h2 id="endpoints">Endpoints</h2>
       <h3>GET /api/v1/communities</h3>
-      <p>Lista las comunidades. Filtros opcionales: <code>platform</code> (p. ej. <code>Nintendo 64</code>) y <code>q</code> (texto en nombre, consola o género).</p>
+      <p>
+        Lista las comunidades. Filtros opcionales: <code>platform</code> (p. ej. <code>Nintendo 64</code>) y
+        <code>q</code> (texto en nombre, consola o género). Paginación por cursor: <code>limit</code> (1-50, por
+        defecto 20) y <code>cursor</code>. Si la respuesta trae <code>nextCursor</code>, pásalo como
+        <code>cursor</code> para pedir la página siguiente; cuando es <code>null</code>, no hay más resultados.
+      </p>
       <pre><code>curl "https://web-prin.vercel.app/api/v1/communities?platform=Game%20Boy"</code></pre>
 
       <h3>GET /api/v1/communities/{id}</h3>
@@ -79,6 +84,17 @@
         <code>unknown_game</code>, <code>invalid_progress</code>, <code>missing_text</code>, <code>text_too_long</code> e
         <code>invalid_json</code> (400).
       </p>
+
+      <h2 id="versioning">Versionado y retirada de versiones</h2>
+      <p>
+        La versión forma parte de la ruta (<code>/api/v1</code>). Dentro de una versión solo se añaden campos o
+        endpoints nuevos, nunca se eliminan ni cambian de significado. Los cambios incompatibles se publicarán como
+        <code>/api/v2</code>. Antes de retirar una versión se anunciará con las cabeceras <code>Deprecation</code> y
+        <code>Sunset</code> en sus respuestas y en esta página, con al menos 90 días de margen.
+      </p>
+
+      <h2 id="auth">Autenticación</h2>
+      <p>No hace falta: todas las operaciones son públicas y de solo lectura. Más detalle en <a href="/auth.md">/auth.md</a>.</p>
 
       <h2 id="mcp">Servidor MCP</h2>
       <p>

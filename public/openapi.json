@@ -4,7 +4,7 @@
     "title": "RetroNexus API",
     "version": "1.0.0",
     "summary": "API pública de solo lectura de RetroNexus: comunidades retro y comprobación de spoilers.",
-    "description": "API pública de RetroNexus, plataforma de comunidades de videojuegos retro con protección de spoilers. No requiere autenticación. Los datos son de ejemplo mientras el proyecto (DAW 2) no tenga backend completo. La comprobación de spoilers se simula con palabras clave.",
+    "description": "API pública de RetroNexus, plataforma de comunidades de videojuegos retro con protección de spoilers. No requiere autenticación. Los datos son de ejemplo mientras el proyecto (DAW 2) no tenga backend completo. La comprobación de spoilers se simula con palabras clave.\n\nVersionado y retirada: la versión va en la ruta (/api/v1). Los cambios incompatibles se publicarán como /api/v2; una versión se anunciará como obsoleta con las cabeceras Deprecation y Sunset al menos 90 días antes de retirarla. Política completa: https://web-prin.vercel.app/developers#versioning",
     "contact": { "name": "RetroNexus", "url": "https://web-prin.vercel.app/contact" }
   },
   "servers": [{ "url": "https://web-prin.vercel.app" }],
@@ -14,6 +14,14 @@
     { "name": "Escudo anti-spoilers", "description": "Comprobación de spoilers según el progreso del jugador." }
   ],
   "paths": {
+    "/api/v1": {
+      "get": {
+        "operationId": "getApiIndex",
+        "summary": "Índice de la API",
+        "description": "Estado, versión y lista de endpoints.",
+        "responses": { "200": { "description": "Índice de la API.", "content": { "application/json": { "schema": { "type": "object" } } } } }
+      }
+    },
     "/api/v1/communities": {
       "get": {
         "operationId": "listCommunities",
@@ -22,24 +30,29 @@
         "description": "Devuelve las comunidades, con filtros opcionales por consola y texto.",
         "parameters": [
           { "name": "platform", "in": "query", "required": false, "description": "Consola exacta, p. ej. \"Nintendo 64\".", "schema": { "type": "string" } },
-          { "name": "q", "in": "query", "required": false, "description": "Texto a buscar en el nombre, la consola o el género (sin distinguir tildes).", "schema": { "type": "string" } }
+          { "name": "q", "in": "query", "required": false, "description": "Texto a buscar en el nombre, la consola o el género (sin distinguir tildes).", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "required": false, "description": "Elementos por página (1-50, por defecto 20).", "schema": { "type": "integer", "minimum": 1, "maximum": 50, "default": 20 } },
+          { "name": "cursor", "in": "query", "required": false, "description": "Cursor opaco de la página siguiente (valor de nextCursor de la respuesta anterior).", "schema": { "type": "string" } }
         ],
         "responses": {
           "200": {
-            "description": "Lista de comunidades.",
+            "description": "Página de comunidades. Si nextCursor no es null, hay más resultados.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["count", "data"],
+                  "required": ["count", "total", "data", "nextCursor"],
                   "properties": {
-                    "count": { "type": "integer" },
-                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Community" } }
+                    "count": { "type": "integer", "description": "Elementos en esta página." },
+                    "total": { "type": "integer", "description": "Total de resultados con los filtros aplicados." },
+                    "data": { "type": "array", "items": { "$ref": "#/components/schemas/Community" } },
+                    "nextCursor": { "type": ["string", "null"], "description": "Cursor para pedir la página siguiente, o null si es la última." }
                   }
                 }
               }
             }
-          }
+          },
+          "400": { "$ref": "#/components/responses/Problem" }
         }
       }
     },

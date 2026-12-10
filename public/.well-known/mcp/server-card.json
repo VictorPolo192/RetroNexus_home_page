@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "retronexus",
+    "title": "RetroNexus",
+    "version": "1.0.0"
+  },
+  "description": "Servidor MCP de RetroNexus: consulta comunidades de videojuegos retro y comprueba si un mensaje es spoiler según el progreso del jugador.",
+  "documentationUrl": "https://web-prin.vercel.app/developers#mcp",
+  "websiteUrl": "https://web-prin.vercel.app/",
+  "transport": { "type": "streamable-http", "endpoint": "https://web-prin.vercel.app/mcp" },
+  "remotes": [{ "type": "streamable-http", "url": "https://web-prin.vercel.app/mcp" }],
+  "authentication": { "required": false, "schemes": [] },
+  "capabilities": { "tools": { "listChanged": false } },
+  "tools": [
+    {
+      "name": "list_communities",
+      "title": "Listar comunidades",
+      "description": "Lista las comunidades de videojuegos retro, con filtros opcionales por consola (platform) o texto (q).",
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "get_community",
+      "title": "Ver comunidad",
+      "description": "Devuelve la ficha de una comunidad por su id (zelda-oot, pokemon-rb, super-metroid, banjo, mario64, mother3).",
+      "annotations": { "readOnlyHint": true }
+    },
+    {
+      "name": "check_spoiler",
+      "title": "Comprobar spoiler",
+      "description": "Indica si un mensaje sería spoiler para un checkpoint de progreso (0 Inicio … 4 Créditos vistos). Juegos: super-metroid, zelda-oot, pokemon-rb.",
+      "annotations": { "readOnlyHint": true }
+    }
+  ]
+}

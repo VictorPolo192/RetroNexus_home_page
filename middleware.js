@@ -17,7 +17,8 @@ const STATIC_FILES = new Set([
   "/favicon.svg",
   "/og-image.png",
   "/pages.css",
-  "/openapi.json"
+  "/openapi.json",
+  "/auth.md"
 ]);
 /* Rutas que nunca se convierten a Markdown (API, MCP y descubrimiento) */
 const PASSTHROUGH_PREFIXES = ["/mcp", "/.well-known/"];
