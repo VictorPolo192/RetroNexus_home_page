@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sobre RetroNexus · Comunidades retro sin spoilers</title>
+    <meta name="description" content="Qué es RetroNexus, qué problema resuelve su escudo anti-spoilers y en qué estado está el proyecto." />
+    <link rel="canonical" href="https://web-prin.vercel.app/about" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sobre RetroNexus" />
+    <meta property="og:url" content="https://web-prin.vercel.app/about" />
+    <meta property="og:image" content="https://web-prin.vercel.app/og-image.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/pages.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="30" height="30" />Retro<span>Nexus</span></a>
+      <nav aria-label="Páginas">
+        <a href="/">Inicio</a>
+        <a href="/about" aria-current="page">Sobre</a>
+        <a href="/contact">Contacto</a>
+        <a href="/privacy">Privacidad</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="kicker">Sobre el proyecto</p>
+      <h1>Sobre RetroNexus</h1>
+      <p>
+        RetroNexus es una plataforma de comunidades de videojuegos retro creada como proyecto del ciclo de
+        Desarrollo de Aplicaciones Web (DAW 2). Su objetivo es que los jugadores puedan reunirse, hablar de sus
+        clásicos favoritos, compartir experiencias y ayudarse entre sí en un chat dedicado a cada juego.
+      </p>
+
+      <h2>El problema</h2>
+      <p>
+        En Reddit, Discord o los foros es muy fácil encontrarse un spoiler mientras hablas de un juego que todavía
+        no has terminado. Quien juega por primera vez a un clásico tiene que elegir entre no participar en la
+        comunidad o arriesgarse a que le cuenten el final, el giro de la historia o la ubicación de un secreto.
+      </p>
+
+      <h2>La solución: el escudo anti-spoilers</h2>
+      <p>
+        Cada usuario indica por dónde va en cada juego mediante checkpoints de progreso: Inicio, Primer tramo,
+        Mitad del viaje, Recta final y Créditos vistos. Un escudo con inteligencia artificial compara cada mensaje
+        e imagen con ese progreso y oculta lo que pertenece a momentos posteriores. El usuario siempre puede
+        decidir verlo manteniendo pulsado «Mostrar spoiler», y cuando avanza en el juego, los mensajes que ya no
+        son spoiler se muestran solos.
+      </p>
+
+      <h2>Qué más incluye</h2>
+      <ul>
+        <li><strong>Comunidades por juego</strong> para clásicos de Nintendo, Super Nintendo, Game Boy, Nintendo 64 y Game Boy Advance.</li>
+        <li><strong>Actividad</strong> con publicaciones, temas en tendencia y jugadores en línea.</li>
+        <li><strong>Ranking semanal y retos</strong> con puntos canjeables por insignias y marcos de perfil.</li>
+      </ul>
+
+      <div class="card">
+        <h2 style="margin-top:0">Estado del proyecto</h2>
+        <p>
+          Esta web es el prototipo de la página de inicio. La interfaz es funcional, pero aún no hay servidor: las
+          cuentas no se crean y la detección de spoilers de la demostración usa palabras clave en lugar de un modelo
+          de IA. El código fuente es público en
+          <a href="https://github.com/VictorPolo192/RetroNexus_home_page">GitHub</a>.
+        </p>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="/#comunidades">Explorar comunidades</a>
+        <a class="btn alt" href="/#escudo">Probar el escudo</a>
+      </div>
+    </main>
+
+    <footer>RetroNexus · Proyecto de DAW 2. Los nombres de los juegos pertenecen a sus respectivos propietarios.</footer>
+  </body>
+</html>

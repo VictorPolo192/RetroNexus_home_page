@@ -49,6 +49,9 @@ export default function Footer() {
             <li><a href="#como-funciona">Cómo funciona</a></li>
             <li><button type="button" onClick={openRules}>Normas de la comunidad</button></li>
             <li><button type="button" onClick={openExplore}>Explorar catálogo</button></li>
+            <li><a href="/about">Sobre RetroNexus</a></li>
+            <li><a href="/contact">Contacto</a></li>
+            <li><a href="/privacy">Privacidad</a></li>
           </ul>
         </nav>
 
