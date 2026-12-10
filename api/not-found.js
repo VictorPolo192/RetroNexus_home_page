@@ -1,4 +1,5 @@
-/* Cualquier ruta de /api que no exista: error 404 en JSON (RFC 9457), nunca una página HTML */
+/* Cualquier ruta de /api que no exista llega aquí por la reescritura de vercel.json:
+   error 404 en JSON (RFC 9457), nunca una página HTML. */
 import { problem, preflight } from "./_lib/retronexus.js";
 
 const notFound = (request) =>
