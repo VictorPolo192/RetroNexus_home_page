@@ -1,0 +1,135 @@
+.activity { background: linear-gradient(180deg, var(--void), var(--night)); }
+
+.activity__layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  align-items: start;
+}
+.activity__feed { min-width: 0; }
+.activity__feed > .chips { margin-bottom: 20px; }
+
+.feed { display: grid; gap: 16px; }
+.post {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  animation: fade-up 0.45s var(--ease-out);
+  transition: border-color 0.3s, transform 0.3s var(--ease-out);
+}
+.post::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.post:hover { border-color: var(--line-strong); transform: translateX(4px); }
+
+.post__head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.post__who { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; flex: 1; }
+.post__who b { font-size: 16px; }
+.post__who span { font-size: 14px; color: var(--faint); }
+.post__community {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 700;
+}
+.post__community:hover { text-decoration: underline; text-underline-offset: 3px; }
+.post__text { font-size: 16px; }
+.post__image { margin-top: 12px; max-width: 360px; border-radius: 10px; overflow: hidden; border: 2px solid var(--line-strong); }
+.post__image .pixel-cover { aspect-ratio: 5 / 3; height: auto; }
+.post__spoiler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ff8494;
+}
+.post__spoiler > span { display: inline-flex; align-items: center; gap: 6px; }
+
+.post__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.react {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--dim);
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+button.react:hover { color: var(--text); border-color: var(--line-strong); }
+button.react:active { transform: scale(0.94); }
+.react--like[aria-pressed="true"] { color: #ff8494; border-color: rgba(255, 79, 100, 0.5); background: rgba(255, 79, 100, 0.12); }
+.react--like[aria-pressed="true"] .icon { animation: pop-heart 0.4s var(--ease-out); }
+.react--gg[aria-pressed="true"] { color: var(--mint); border-color: rgba(78, 227, 154, 0.5); background: rgba(78, 227, 154, 0.1); }
+.react--static { border-color: transparent; }
+@keyframes pop-heart { 50% { transform: scale(1.45); } }
+
+/* Barra lateral */
+.activity__side { display: grid; gap: 18px; position: sticky; top: calc(var(--nav-h) + 20px); }
+.side-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.side-card__title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+.side-card__title .icon { color: var(--cherry); }
+
+.trending { display: grid; gap: 4px; }
+.trending button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  text-align: left;
+  transition: background 0.2s;
+}
+.trending button:hover { background: rgba(255, 255, 255, 0.05); }
+.trending__pos { width: 20px; color: var(--violet); font-size: 18px; }
+.trending__text { display: flex; flex-direction: column; line-height: 1.3; }
+.trending__text small { color: var(--faint); font-size: 13px; }
+
+.playing { display: grid; gap: 12px; }
+.playing li { display: flex; align-items: center; gap: 10px; }
+.playing__user { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+.playing__game {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.playing__game:hover { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+
+@media (max-width: 980px) {
+  .activity__layout { grid-template-columns: 1fr; }
+  .activity__side { position: static; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .activity__side { grid-template-columns: 1fr; }
+  .post { padding: 18px 16px; }
+  .post__head { flex-wrap: wrap; }
+  .post__head .tag { order: 3; }
+}
