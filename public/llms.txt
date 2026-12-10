@@ -1,0 +1,43 @@
+# RetroNexus
+
+> Plataforma web de comunidades de videojuegos retro con un escudo anti-spoilers. Cada usuario indica por dónde va en cada juego y el sistema oculta los mensajes, imágenes y contenido que revelan acontecimientos posteriores. Proyecto académico de DAW 2.
+
+Idioma del sitio: español. Estado: prototipo de la página de inicio. Todavía no hay backend: las cuentas, los chats en tiempo real y la clasificación con IA aún no están conectados a un servidor.
+
+## Qué ofrece
+
+- **Comunidades por juego:** cada videojuego retro tiene su propia comunidad con chat, guías y retos.
+- **Escudo anti-spoilers:** el usuario elige un checkpoint de progreso (Inicio, Primer tramo, Mitad del viaje, Recta final, Créditos vistos). Los mensajes e imágenes de checkpoints posteriores se ocultan. Para verlos hay que mantener pulsado «Mostrar spoiler».
+- **Actividad:** publicaciones recientes, temas en tendencia y jugadores en línea.
+- **Ranking semanal y retos:** puntos por participar y ayudar, canjeables por insignias y marcos de perfil.
+
+## Comunidades destacadas
+
+- The Legend of Zelda: Ocarina of Time (Nintendo 64, 1998) — Aventura
+- Pokémon Rojo y Azul (Game Boy, 1996) — RPG
+- Super Metroid (Super Nintendo, 1994) — Acción y exploración
+- Banjo-Kazooie (Nintendo 64, 1998) — Plataformas
+- Super Mario 64 (Nintendo 64, 1996) — Plataformas
+- Mother 3 (Game Boy Advance, 2006) — RPG
+
+## Cómo funciona
+
+1. Elige tu videojuego y entra en su comunidad.
+2. Indica tu progreso en el juego; puedes actualizarlo cuando avances.
+3. Participa en el chat: la IA filtra lo que va más allá de tu progreso.
+
+## Secciones de la página
+
+- [Inicio](https://web-prin.vercel.app/#inicio): presentación de la plataforma.
+- [Comunidades](https://web-prin.vercel.app/#comunidades): catálogo filtrable por consola y búsqueda.
+- [Escudo anti-spoilers](https://web-prin.vercel.app/#escudo): demo interactiva del filtrado por progreso.
+- [Cómo funciona](https://web-prin.vercel.app/#como-funciona): los tres pasos para empezar.
+- [Actividad](https://web-prin.vercel.app/#actividad): publicaciones recientes de las comunidades.
+- [Ranking y retos](https://web-prin.vercel.app/#salon): ranking semanal y retos con puntos.
+- [Únete](https://web-prin.vercel.app/#unete): registro (interfaz de demostración, sin servidor de cuentas todavía).
+
+## Notas para agentes
+
+- Todo el contenido de la página está en el HTML inicial; no hace falta ejecutar JavaScript para leerlo.
+- Los formularios de registro e inicio de sesión validan los datos en el navegador, pero aún no envían nada a ningún servidor.
+- Los datos de usuarios, publicaciones y rankings son de ejemplo.

@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://web-prin.vercel.app/sitemap.xml

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página no encontrada · RetroNexus</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;800&family=Silkscreen&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: radial-gradient(700px 400px at 50% 0%, rgba(106, 85, 255, 0.3), transparent 70%), #0c0a1a;
+        color: #f1edff;
+        font-family: "Outfit", system-ui, sans-serif;
+        text-align: center;
+      }
+      main { max-width: 520px; }
+      .code { font-family: "Silkscreen", monospace; font-size: clamp(72px, 18vw, 140px); line-height: 1; color: #ffcc33; text-shadow: 6px 6px 0 #3b2a9e; margin: 0; }
+      .over { font-family: "Silkscreen", monospace; color: #ff4f64; font-size: 20px; margin: 18px 0 10px; }
+      h1 { font-size: 30px; margin: 0 0 12px; }
+      p { color: #aaa2d0; font-size: 18px; line-height: 1.6; margin: 0 0 28px; }
+      nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      a {
+        display: inline-block;
+        padding: 14px 22px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #fff;
+        background: #6a55ff;
+        box-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.3), inset 4px 4px 0 rgba(255, 255, 255, 0.2);
+      }
+      a.alt { background: #2b2356; }
+      a:focus-visible { outline: 3px solid #ffcc33; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="code" aria-hidden="true">404</p>
+      <p class="over">Game over</p>
+      <h1>Esta página no existe</h1>
+      <p>Puede que el enlace esté mal escrito o que la página se haya movido. Vuelve al inicio y sigue jugando.</p>
+      <nav aria-label="Enlaces de vuelta">
+        <a href="/">Volver al inicio</a>
+        <a class="alt" href="/#comunidades">Ver comunidades</a>
+      </nav>
+    </main>
+  </body>
+</html>

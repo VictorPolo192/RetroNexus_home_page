@@ -10,9 +10,17 @@ Proyecto de DAW 2 hecho con **React 19 + Vite 6**, sin librerías de UI externas
 ```bash
 npm install      # solo la primera vez
 npm run dev      # servidor de desarrollo (se abre en el navegador)
-npm run build    # versión de producción en /dist
+npm run build    # versión de producción en /dist (con HTML prerenderizado)
 npm run preview  # previsualizar la versión de producción
 ```
+
+## Prerender (HTML completo sin JavaScript)
+
+`npm run build` compila la web, renderiza la página con React en Node (`src/entry-server.jsx`) y mete ese
+HTML dentro de `dist/index.html` (`scripts/prerender.js`). En el navegador, React "hidrata" ese HTML.
+Así buscadores y agentes de IA leen todo el contenido sin ejecutar JavaScript.
+
+Archivos para agentes y buscadores en `public/`: `llms.txt`, `sitemap.xml`, `robots.txt` y `404.html`.
 
 ## Estructura
 

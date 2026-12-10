@@ -39,6 +39,8 @@
   display: grid;
   justify-items: center;
   gap: 22px;
+}
+.js .level {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
@@ -118,5 +120,5 @@
   .level__node { width: 46px; height: 46px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .level { opacity: 1; transform: none; }
+  .js .level { opacity: 1; transform: none; }
 }

@@ -359,7 +359,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .field__error { font-size: 13px; font-weight: 600; color: #ff8494; }
 
 /* ---------- Aparición al hacer scroll ---------- */
-.reveal {
+/* Sin JavaScript todo se ve desde el principio */
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
@@ -384,7 +385,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 @media (max-width: 760px) {

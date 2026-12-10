@@ -11,10 +11,14 @@ const SCRIPT = [
 ];
 
 export default function CrtChat() {
-  const [count, setCount] = useState(() => (prefersReducedMotion() ? SCRIPT.length : 1));
+  // Empieza igual en servidor y navegador; la animación arranca al montar
+  const [count, setCount] = useState(1);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    if (prefersReducedMotion()) {
+      setCount(SCRIPT.length);
+      return;
+    }
     const id = setInterval(() => setCount((c) => (c >= SCRIPT.length + 2 ? 1 : c + 1)), 1500);
     return () => clearInterval(id);
   }, []);
