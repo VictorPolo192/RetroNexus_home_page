@@ -12,6 +12,8 @@ npm install      # solo la primera vez
 npm run dev      # servidor de desarrollo (se abre en el navegador)
 npm run build    # versión de producción en /dist (con HTML prerenderizado)
 npm run preview  # previsualizar la versión de producción
+npm test         # compila y ejecuta todos los tests (node:test, sin dependencias)
+npm run test:unit  # solo los tests, sin recompilar
 ```
 
 ## Prerender (HTML completo sin JavaScript)

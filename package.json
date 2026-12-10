@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "npm run build && node --test \"tests/*.test.js\"",
+    "test:unit": "node --test \"tests/*.test.js\""
   },
   "dependencies": {
     "react": "19.1.0",
